@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Site</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        /* Стили для информационного блока */
+        .info-section {
+            padding: 6rem 2rem;
+            color: white;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .info-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .info-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .info-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .info-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .info-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .info-features li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .info-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #dc5e2b;
+            font-weight: bold;
+        }
+
+        .info-btn {
+            background: #764ba2;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .info-btn:hover {
+            background: #dc5e2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 94, 43, 0.3);
+        }
+
+        /* Стили для галереи соревнований - БЕЛЫЙ ФОН */
+        .competitions-gallery {
+            padding: 4rem 2rem;
+            color: #333; /* Темный текст для контраста на белом фоне */
+            text-align: center;
+            background: white; /* Белый фон */
+        }
+
+        .gallery-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: #333; /* Темный цвет для заголовка */
+        }
+
+        .competitions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .competition-card {
+            background: #f8f9fa; /* Светло-серый фон карточек */
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e9ecef; /* Светлая граница */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .competition-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .competition-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .competition-info {
+            padding: 1.5rem;
+        }
+
+        .competition-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333; /* Темный цвет текста */
+        }
+
+        .competition-date {
+            color: #dc5e2b; /* Оранжевый акцент */
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .competition-location {
+            color: #6c757d; /* Серый цвет для второстепенного текста */
+            margin-bottom: 1rem;
+        }
+
+        .competition-description {
+            color: #495057; /* Темно-серый для основного текста */
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .register-btn {
+            background: #dc5e2b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 94, 43, 0.3);
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .info-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .info-title {
+                font-size: 2rem;
+            }
+
+            .gallery-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="#" class="logo-container">
+        <img src="{% static 'images/logo.png' %}" alt="RAGE MODE" class="logo-image">
+    </a>
+    <ul class="nav-menu">
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'about' %}">Прямая трансляция</a></li>
+        <li><a href="{% url 'services' %}">Итоги соревнований</a></li>
+        <li><a href="{% url 'contacts' %}">Контакты</a></li>
+    </ul>
+</nav>
+
+<!-- Обложка с рисунком -->
+<section class="hero-cover">
+    <div class="cover-content">
+        <h1 class="cover-title">Добро пожаловать в Дворец Спорта им.Н.Н.Тарского</h1>
+        <p class="cover-subtitle">Современный дворец спорта в с. Борогонцы, оснащенный для проведения соревнований и тренировок республиканского уровня.</p>
+        <a href="#" class="cta-button">Посмотреть расписание</a>
+    </div>
+</section>
+
+<!-- Новый информационный блок -->
+<section class="info-section">
+    <div class="info-container">
+        <!-- Изображение слева -->
+        <div class="info-image">
+            <img src="{% static 'images/tarski.png' %}" alt="Дворец спорта им. Н.Н. Тарского">
+        </div>
+
+        <!-- Контент справа -->
+        <div class="info-content">
+            <h2 class="info-title">Имя, которое вдохновляет</h2>
+            <p class="info-text">
+                Дворец с гордостью носит имя Николая Николаевича Тарского, основателя физкультурного движения в Якутии. Открытый в 2019 году, наш современный комплекс стал центром спортивной жизни Усть-Алданского улуса. Мы предоставляем лучшие условия для тренировок и проведения соревнований, сочетая традиции и современные технологии.
+            </p>
+
+            <ul class="info-features">
+                <li>Универсальный игровой зал</li>
+                <li>Тренажерные и бойцовские залы</li>
+                <li>Проведение республиканских турниров</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Галерея ближайших соревнований с БЕЛЫМ ФОНОМ -->
+<section class="competitions-gallery">
+    <h2 class="gallery-title">БЛИЖАЙШИЕ СОРЕВНОВАНИЯ</h2>
+
+    <div class="competitions-grid">
+        <!-- Соревнование 1 -->
+        <div class="competition-card">
+            <img src="{% static 'images/voley.png' %}" alt="Волейбол" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Волейбол</h3>
+                <div class="competition-date">📅 29-30 ноября 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Спартакиада наслегов Усть-Алданского улуса</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+
+        <!-- Соревнование 2 -->
+        <div class="competition-card">
+            <img src="{% static 'images/volnaya.png' %}" alt="Вольная борьба" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Вольная борьба</h3>
+                <div class="competition-date">📅 05 декабря 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Чемпионат Усть-Алданского улуса</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+
+        <!-- Соревнование 3 -->
+        <div class="competition-card">
+            <img src="{% static 'images/mas.png' %}" alt="Мас-рестлинг" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Мас-рестлинг</h3>
+                <div class="competition-date">📅 10 декабря 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Первенство Усть-Алданского улуса</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+        <!-- Соревнование 4 -->
+        <div class="competition-card">
+            <img src="{% static 'images/strel.png' %}" alt="Стрельба" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Стрельба из традиционного лука</h3>
+                <div class="competition-date">📅 28 декабря 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Соревнование наслегов Усть-Алданского улуса</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+        <!-- Соревнование 5 -->
+        <div class="competition-card">
+            <img src="{% static 'images/hhaam.png' %}" alt="Хабылык,Хаамыска" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Хабылык,Хаамыска</h3>
+                <div class="competition-date">📅 19 декабря 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Якутские национальные настольные игры</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+        <!-- Соревнование 6 -->
+        <div class="competition-card">
+            <img src="{% static 'images/futzal.png' %}" alt="Футзал" class="competition-image">
+            <div class="competition-info">
+                <h3 class="competition-name">Мини-футбол</h3>
+                <div class="competition-date">📅 22 декабря 2025</div>
+                <div class="competition-location">📍 Дворец Спорта им. Н.Н. Тарского</div>
+                <p class="competition-description">Первенство Усть-Алданского улуса по мини-футболу</p>
+                <div class="buttons-container" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button class="register-btn" onclick="openPhoneModal('29-30 ноября 2025')">Запросить уведомление</button>
+                    <a href="https://disk.yandex.ru/i/8krqrgPntAqRRA" target="_blank" class="register-btn" style="text-decoration: none; display: inline-block;">
+                        Положение соревнования
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для ввода номера телефона -->
+        <div id="phoneModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+            <div class="modal-content" style="background: white; padding: 2rem; border-radius: 10px; max-width: 400px; width: 90%;">
+                <h3 style="margin-bottom: 1rem; color: #333;">Запрос уведомления</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Мы отправим SMS напоминание о начале соревнований <strong id="competitionDate"></strong></p>
+                <input type="tel" id="phoneInput" placeholder="+7 (999) 123-45-67" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem;">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button onclick="closePhoneModal()" style="padding: 0.8rem 1.5rem; border: 1px solid #ddd; background: white; border-radius: 5px; cursor: pointer;">Отмена</button>
+                    <button onclick="sendSMSNotification()" style="padding: 0.8rem 1.5rem; background: #dc5e2b; color: white; border: none; border-radius: 5px; cursor: pointer;">Отправить</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentCompetitionDate = '';
+
+            function openPhoneModal(date) {
+                currentCompetitionDate = date;
+                document.getElementById('competitionDate').textContent = date;
+                document.getElementById('phoneModal').style.display = 'flex';
+                document.getElementById('phoneInput').value = '';
+            }
+
+            function closePhoneModal() {
+                document.getElementById('phoneModal').style.display = 'none';
+            }
+
+            function sendSMSNotification() {
+                const phoneNumber = document.getElementById('phoneInput').value;
+
+                // Простая валидация номера телефона
+                const phoneRegex = /^(\+7|7|8)?[\s\-]?\(?[489][0-9]{2}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/;
+
+                if (!phoneRegex.test(phoneNumber.replace(/\s/g, ''))) {
+                    alert('Пожалуйста, введите корректный номер телефона');
+                    return;
+                }
+
+                // Здесь будет код для отправки SMS (интеграция с SMS-сервисом)
+                // Пока просто показываем сообщение об успехе
+
+                alert(`✅ Уведомление настроено!\nНомер: ${phoneNumber}\nДата: ${currentCompetitionDate}\n\nSMS будет отправлено за день до соревнований.`);
+                closePhoneModal();
+
+                // В реальном проекте здесь будет AJAX запрос к вашему бэкенду
+                // fetch('/api/send-sms-notification/', {
+                //     method: 'POST',
+                //     headers: {'Content-Type': 'application/json'},
+                //     body: JSON.stringify({phone: phoneNumber, date: currentCompetitionDate})
+                // })
+            }
+
+            // Закрытие модального окна при клике вне его
+            document.getElementById('phoneModal').addEventListener('click', function(e) {
+                if (e.target.id === 'phoneModal') {
+                    closePhoneModal();
+                }
+            });
+        </script>
+
+        <style>
+            /* Дополнительные стили для модального окна */
+            .modal-content {
+                animation: slideDown 0.3s ease;
+            }
+
+            @keyframes slideDown {
+                from { transform: translateY(-50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            input:focus {
+                outline: none;
+                border-color: #dc5e2b !important;
+            }
+        </style>
+    </div>
+</section>
+
+<!-- Подвал сайта -->
+<footer class="footer" style="background: linear-gradient(to bottom, #dc5e2b 0%, #ffffff 100%); padding: 3rem 2rem 1rem; text-align: center;">
+    <div class="footer-content" style="max-width: 1200px; margin: 0 auto;">
+
+        <!-- Логотип по центру -->
+        <div class="footer-logo" style="margin-bottom: 2rem;">
+            <img src="{% static 'images/logo.png' %}" alt="Дворец спорта им. Н.Н. Тарского" style="height: 100px; width: auto; margin: 0 auto;">
+        </div>
+
+        <!-- Информация о режиме работы и контактах -->
+        <div class="footer-info" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left;">
+
+            <!-- Режим работы -->
+            <div class="footer-section">
+                <h4 style="color: #333; margin-bottom: 1rem; font-size: 1.2rem;">Режим работы Дворца</h4>
+                <p style="color: #666; margin: 0.5rem 0;">
+                    <strong>Пн - Пт:</strong> 08:00 - 22:00<br>
+                    <strong>Сб - Вс:</strong> 09:00 - 21:00
+                </p>
+            </div>
+
+            <!-- Контакты -->
+            <div class="footer-section">
+                <h4 style="color: #333; margin-bottom: 1rem; font-size: 1.2rem;">Контакты</h4>
+                <p style="color: #666; margin: 0.5rem 0;">
+                    <strong>Телефон:</strong> +79248658089,+79142659565<br>
+                    <strong>Email:</strong> tarsky-sport@mail.ru
+                </p>
+            </div>
+
+            <!-- Адрес -->
+            <div class="footer-section">
+                <h4 style="color: #333; margin-bottom: 1rem; font-size: 1.2rem;">Адрес</h4>
+                <p style="color: #666; margin: 0.5rem 0;">
+                    Усть-Алданский улус, с.Борогонцы, ул.Ленина,дом 31<br>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Копирайт -->
+        <div class="footer-bottom" style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1.5rem;">
+            <p style="color: #666; margin: 0; font-size: 0.9rem;">
+                © 2025 Дворец спорта им. Н.Н. Тарского. Все права защищены
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<style>
+    /* Адаптивность для мобильных */
+    @media (max-width: 768px) {
+        .footer-info {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        .footer {
+            padding: 2rem 1rem 1rem;
+        }
+    }
+
+    .footer-section h4 {
+        position: relative;
+        padding-bottom: 0.5rem;
+    }
+
+    .footer-section h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background: #dc5e2b;
+    }
+
+    @media (max-width: 768px) {
+        .footer-section h4::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+</style>
+</body>
+</html>
